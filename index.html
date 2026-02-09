@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Mobile-first auto glass estimate demo for Impex Auto Glass." />
+  <meta name="theme-color" content="#0b65c2" />
+  <title>Impex Auto Glass — Estimate Tool (Demo)</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#wizard">Skip to estimate form</a>
+
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <img class="brand__logo" src="assets/logo.svg" alt="Impex Auto Glass" width="28" height="28" />
+      <div class="brand__text">
+        <div class="brand__name">Impex Auto Glass</div>
+        <div class="brand__tag">Windshield Repair &amp; ADAS Calibration</div>
+      </div>
+    </div>
+
+    <button id="saveTop" class="link-btn" type="button" aria-label="Save progress for later">
+      Save for later
+    </button>
+  </header>
+
+  <main class="page" role="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <h1 id="heroTitle" class="hero__title">
+        Impex Auto Glass: Windshield Repair &amp; ADAS Calibration
+        <span class="hero__subtitle">Here at Impex Auto Glass, we go above and beyond for all of your auto glass repair needs.</span>
+      </h1>
+
+      <div class="hero__card" aria-label="Estimate tool intro">
+        <div class="hero__cardTop">
+          <div class="pill" aria-hidden="true">Fast mobile estimate</div>
+          <div class="small-muted">Takes about 60–90 seconds</div>
+        </div>
+
+        <p class="hero__copy">
+          Tell us what happened, where you are, and how you want to handle it (drop-off or we come to you).
+          We’ll generate a quick estimate range and the next best step.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#wizard" id="startBtn">Let’s get started</a>
+          <button class="btn btn--ghost" type="button" id="restoreBtn">Restore saved</button>
+        </div>
+
+        <p class="disclaimer">
+          Demo only — pricing shown is a placeholder estimate range and may change after confirming your vehicle and glass.
+        </p>
+      </div>
+    </section>
+
+    <section id="wizard" class="wizard" aria-label="Auto glass estimate wizard">
+      <div class="wizard__frame">
+        <div class="wizard__header">
+          <div class="wizard__progress" aria-label="Progress">
+            <div class="wizard__progressBar" aria-hidden="true">
+              <div id="progressFill" class="wizard__progressFill"></div>
+            </div>
+            <div class="wizard__progressMeta">
+              <div class="wizard__stepText" id="stepText">Step 1 of 6</div>
+              <div class="wizard__stepTitle" id="stepTitle">Your location</div>
+            </div>
+          </div>
+
+          <button id="saveInline" class="link-btn" type="button">Save for later</button>
+        </div>
+
+        <div id="stepContent" class="wizard__content" role="region" aria-live="polite" aria-atomic="true"></div>
+
+        <div class="wizard__footer" role="navigation" aria-label="Wizard navigation">
+          <button id="backBtn" class="btn btn--ghost" type="button">Back</button>
+          <button id="nextBtn" class="btn btn--primary" type="button">Next</button>
+        </div>
+      </div>
+
+      <footer class="micro" aria-label="Trust notes">
+        <div class="micro__item">✅ Mobile service available (where permitted)</div>
+        <div class="micro__item">✅ Insurance or card</div>
+        <div class="micro__item">✅ ADAS calibration guidance</div>
+      </footer>
+    </section>
+
+    <section class="faq" aria-label="Frequently asked questions">
+      <h2 class="h2">Quick answers</h2>
+      <details>
+        <summary>Do I have to drop the car off?</summary>
+        <p>
+          Not always. Many repairs and some replacements can be done with mobile service. We’ll confirm if your vehicle and location are a good fit.
+        </p>
+      </details>
+      <details>
+        <summary>Can you work with my insurance?</summary>
+        <p>
+          Yes. If you choose insurance, we’ll collect the basics and follow up to confirm coverage and deductible details.
+        </p>
+      </details>
+      <details>
+        <summary>What is ADAS calibration?</summary>
+        <p>
+          ADAS stands for Advanced Driver Assistance Systems. If your windshield has a forward-facing camera/sensors,
+          calibration may be required after replacement to keep features like lane assist and adaptive cruise working correctly.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <!-- Floating chat bubble -->
+  <button id="chatFab" class="chatfab" type="button" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false">
+    <span class="chatfab__dot" aria-hidden="true"></span>
+    Auto Glass AI
+  </button>
+
+  <section id="chatPanel" class="chat" role="dialog" aria-modal="false" aria-label="Auto Glass AI helper" hidden>
+    <header class="chat__header">
+      <div>
+        <div class="chat__title">Auto Glass AI</div>
+        <div class="chat__sub">Quick help while you get your estimate</div>
+      </div>
+      <button id="chatClose" class="icon-btn" type="button" aria-label="Close chat">✕</button>
+    </header>
+    <div id="chatBody" class="chat__body" role="log" aria-live="polite"></div>
+    <div class="chat__quick" aria-label="Suggested questions">
+      <button class="chip" data-q="repair vs replace">Repair vs replace?</button>
+      <button class="chip" data-q="mobile service">Can you come to me?</button>
+      <button class="chip" data-q="adas">Will I need ADAS calibration?</button>
+      <button class="chip" data-q="insurance">How does insurance work?</button>
+    </div>
+    <form id="chatForm" class="chat__form">
+      <label class="sr-only" for="chatInput">Ask a question</label>
+      <input id="chatInput" class="chat__input" type="text" inputmode="text" autocomplete="off" placeholder="Ask a quick question…" />
+      <button class="btn btn--primary chat__send" type="submit">Send</button>
+    </form>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
